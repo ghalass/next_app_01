@@ -68,8 +68,12 @@ const LoginPage = () => {
                                 </>}
                             </Button>
                         </Form>
+                        {loginMutation.isError && (
+                            <p className="text-danger fst-italic">{loginMutation.error?.message}</p>
+                        )}
                     </Card.Body>
                 </Card>
+
             </div>
 
 

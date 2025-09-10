@@ -12,6 +12,7 @@ const login = async (userData) => {
         },
         body: JSON.stringify(userData),
     })
+
     if (!response.ok) {
         const error = await response.json()
         throw new Error(error.error || 'Erreur lors de login')
@@ -28,5 +29,8 @@ export const useLogin = () => {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['login'] })
         },
+        onError: (error) => {
+            console.error("Erreur login:", error.message)
+        }
     })
 }
