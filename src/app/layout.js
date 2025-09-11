@@ -1,8 +1,11 @@
-import { Geist, Geist_Mono } from "next/font/google";
+// 👉 app/layout.js
+
 import "./globals.css";
+import QueryProvider from "@/components/QueryProvider";
+
+import { Geist, Geist_Mono } from "next/font/google";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
-import QueryProvider from "@/components/QueryProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,10 +25,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr">
+    <html lang="fr" >
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-
-        {/* {children} */}
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
