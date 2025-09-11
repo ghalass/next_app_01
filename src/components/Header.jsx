@@ -9,6 +9,14 @@ import {
   Offcanvas,
 } from "react-bootstrap";
 import Link from "next/link";
+import {
+  House,
+  Info,
+  LogOutIcon,
+  SlidersHorizontal,
+  UserPen,
+  Users,
+} from "lucide-react";
 
 const Header = () => {
   return (
@@ -32,22 +40,27 @@ const Header = () => {
 
             <Offcanvas.Body>
               <Nav className="justify-content-start flex-grow-1">
-                <Nav.Link href="/" as={Link}>
+                <Nav.Link href="/" as={Link} className="d-flex gap-1">
+                  <House />
                   Home
                 </Nav.Link>
+
                 <NavDropdown
-                  title="Configs"
+                  title={"Configs"}
                   id={`offcanvasNavbarDropdown-expand-sm`}
                 >
-                  <NavDropdown.Item href="/">Action</NavDropdown.Item>
+                  <NavDropdown.Item href="/" as={Link} className="d-flex gap-1">
+                    <Users /> Utilisateurs
+                  </NavDropdown.Item>
                   <NavDropdown.Item href="/">Another action</NavDropdown.Item>
                   <NavDropdown.Divider />
                   <NavDropdown.Item href="/">
                     Something else here
                   </NavDropdown.Item>
                 </NavDropdown>
-                <Nav.Link href="/about" as={Link}>
-                  About
+
+                <Nav.Link href="/about" as={Link} className="d-flex gap-1">
+                  <Info /> About
                 </Nav.Link>
               </Nav>
 
@@ -56,9 +69,13 @@ const Header = () => {
                   Admin
                 </Badge>
                 <NavDropdown title="GHALASS" align={"end"}>
-                  <NavDropdown.Item href="/">Profile</NavDropdown.Item>
+                  <NavDropdown.Item href="/" className="d-flex gap-1">
+                    <UserPen /> Profile
+                  </NavDropdown.Item>
                   <NavDropdown.Divider />
-                  <NavDropdown.Item href="/">Se déconnecté</NavDropdown.Item>
+                  <NavDropdown.Item href="/" className="d-flex gap-1">
+                    <LogOutIcon /> déconnecté
+                  </NavDropdown.Item>
                 </NavDropdown>
               </Nav>
             </Offcanvas.Body>
