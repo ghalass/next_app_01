@@ -13,7 +13,7 @@ import Link from "next/link";
 const Header = () => {
   return (
     <div>
-      <Navbar key="sm" expand="sm" className="bg-body-tertiary mb-3">
+      <Navbar key="sm" expand="sm" className="bg-body-tertiary mb-3 shadow-sm">
         <Container fluid>
           <Navbar.Toggle aria-controls={`offcanvasNavbar-expand-sm`} />
           <Navbar.Brand href="/" as={Link}>
